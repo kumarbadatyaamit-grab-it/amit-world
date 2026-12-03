@@ -1,286 +1,99 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMIT WORLD | Play Beyond Limits</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b14"><title>AMIT WORLD — Play Beyond</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080a12;color:#f5f5ff;font-family:Arial,sans-serif}
-header{padding:24px 6%;background:#101321;border-bottom:1px solid #252a3b;position:sticky;top:0;z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px}
-.logo span{color:#8b78ff}
-header p{color:#9299ad;margin:8px 0 0}
-main{max-width:1100px;margin:auto;padding:25px 18px}
-.hero{padding:35px 22px;border:1px solid #34304e;border-radius:20px;background:linear-gradient(130deg,#17162b,#111a2b)}
-.hero h1{font-size:clamp(30px,7vw,52px);margin:0 0 12px}
-.hero h1 span{color:#a18bff}
-.hero p{color:#aab0c2;line-height:1.6}
-.stats{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-.stat{background:#202238;padding:12px 18px;border-radius:12px}
-.stat b{color:#a995ff}
-.search{width:100%;padding:15px;margin:25px 0;background:#131725;border:1px solid #33394d;border-radius:12px;color:white;font-size:16px}
-h2{margin-top:28px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
-.game{background:#121624;border:1px solid #292f43;border-radius:15px;padding:17px;cursor:pointer;transition:.2s}
-.game:hover{border-color:#8b78ff;transform:translateY(-3px)}
-.game .emoji{font-size:29px}
-.game h3{font-size:15px;margin:12px 0 5px}
-.game p{font-size:12px;color:#929bb0;margin:0}
-#arena{display:none;background:#151a2b;border:1px solid #6554a0;border-radius:18px;padding:22px;margin-top:25px;min-height:240px}
-#arena h2{margin-top:0}
-button{background:#8068ff;border:0;color:white;padding:12px 18px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
-button:hover{background:#9a87ff}
-input{padding:13px;background:#080d19;color:white;border:1px solid #505873;border-radius:9px;max-width:100%;margin:7px}
-#result{color:#b6a5ff;font-size:18px;margin-top:15px;line-height:1.6}
-.big{font-size:42px;margin:15px}
-footer{text-align:center;padding:35px;color:#747c92}
-</style>
-</head>
+:root{--bg:#080b14;--panel:#101727;--panel2:#151f32;--line:#26344b;--text:#eef4ff;--muted:#9baac2;--cyan:#67e8f9;--violet:#a78bfa;--pink:#fb7185;--lime:#bef264}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#17254a 0,transparent 38%),radial-gradient(ellipse at 90% 10%,#24143d 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:#080b14d9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}.logo{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:2px}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101c;font-weight:1000;box-shadow:0 0 25px #67e8f955}.navright{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{padding:64px 0 38px;text-align:center}.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:11px;font-weight:900}.hero h1{font-size:clamp(42px,8vw,82px);line-height:.98;letter-spacing:-4px;margin:16px 0;background:linear-gradient(100deg,#fff 15%,#9beeff 48%,#c4a7ff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:570px;margin:0 auto;color:var(--muted);font-size:16px}.hero-actions{margin-top:25px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:12px;padding:12px 18px;font-weight:850}.primary{background:linear-gradient(100deg,var(--cyan),#a5b4fc);color:#07101c;box-shadow:0 8px 30px #67e8f933}.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--text)}
+.stats{display:flex;justify-content:center;gap:26px;margin:32px auto 0;color:var(--muted);font-size:12px}.stats b{color:white;font-size:15px;display:block}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:24px 0 18px}.sectionhead h2{font-size:23px;margin:0;letter-spacing:-.6px}.sectionhead p{color:var(--muted);font-size:13px;margin:3px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.filter{background:#ffffff08;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 13px;font-size:12px}.filter.active{background:#67e8f91a;border-color:#67e8f977;color:var(--cyan)}
+.search{width:min(100%,260px);background:#ffffff08;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:white;outline:none}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:70px}
+.card{position:relative;min-height:190px;text-align:left;padding:17px;border-radius:18px;border:1px solid #ffffff13;background:linear-gradient(145deg,#141f32,#0e1422);color:var(--text);overflow:hidden;transition:.2s;display:flex;flex-direction:column;align-items:flex-start}.card:before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-55px;top:-65px;background:var(--glow,#67e8f9);filter:blur(50px);opacity:.18}.card:hover{transform:translateY(-4px);border-color:#8beaff77;box-shadow:0 15px 40px #0006}.icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:#ffffff0d;border:1px solid #ffffff14;font-size:22px;margin-bottom:16px}.card h3{margin:0 0 5px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}.tag{margin-top:auto;padding-top:15px;color:var(--cyan);font-size:10px;letter-spacing:1px;font-weight:900;text-transform:uppercase}
+footer{border-top:1px solid #ffffff12;padding:22px 0 35px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:#03060dcc;backdrop-filter:blur(14px);z-index:30;display:none;align-items:center;justify-content:center;padding:15px}.overlay.show{display:flex}.modal{width:min(650px,100%);max-height:min(86vh,800px);overflow:auto;background:linear-gradient(145deg,#17243a,#0b1120);border:1px solid #ffffff25;border-radius:22px;box-shadow:0 30px 100px #000b;padding:22px;position:relative}.modalhead{display:flex;justify-content:space-between;gap:12px;align-items:start;border-bottom:1px solid #ffffff16;padding-bottom:15px}.modalhead h2{margin:0;font-size:22px}.modalhead p{margin:4px 0 0;color:var(--muted);font-size:12px}.close{border:1px solid var(--line);background:#ffffff0a;color:white;border-radius:10px;width:36px;height:36px;font-size:20px}.gamebody{padding:22px 2px 5px;min-height:220px}.big{font-size:34px;font-weight:900;letter-spacing:-1px;text-align:center;margin:12px}.muted{color:var(--muted)}.center{text-align:center}.gamebtn{background:linear-gradient(100deg,var(--cyan),#a5b4fc);border:0;border-radius:11px;padding:10px 15px;color:#07101c;font-weight:900;margin:5px}.softbtn{background:#ffffff0b;border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:white;margin:4px}.gameinput{background:#080e1b;border:1px solid #40506b;border-radius:10px;padding:11px;color:white;width:min(100%,330px);outline:none}.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:330px;margin:15px auto}.tile{aspect-ratio:1;border:1px solid #ffffff22;background:#ffffff0a;border-radius:10px;color:white;font-size:19px;font-weight:800}.tile.on{background:#67e8f922;border-color:var(--cyan);color:var(--cyan)}.meter{height:12px;background:#ffffff12;border-radius:99px;overflow:hidden;margin:15px auto;max-width:360px}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:.2s}.result{color:var(--lime);font-weight:800;min-height:24px;text-align:center;margin:12px}.smallnote{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:640px){.wrap{padding:0 15px}.nav{height:60px}.pill{display:none}.hero{padding:48px 0 26px}.hero h1{letter-spacing:-2px}.hero p{font-size:14px}.stats{gap:15px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{min-height:180px;padding:14px}.sectionhead{align-items:start;flex-direction:column}.search{width:100%}.modal{padding:17px}.gamebody{padding-top:16px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.card{min-height:155px}}
+</style></head>
 <body>
-<header>
- <div class="logo">AMIT <span>WORLD.</span></div>
- <p>Play Beyond Limits 🚀</p>
-</header>
-<main>
-<section class="hero">
- <h1>WELCOME TO <span>AMIT WORLD</span></h1>
- <p>20 mini-games. Endless fun. Challenge your brain, test your skills and beat your best scores.</p>
- <div class="stats">
-  <div class="stat">🎮 Games <b>20</b></div>
-  <div class="stat">⚡ Mode <b>Play</b></div>
-  <div class="stat">🌍 Platform <b>Online</b></div>
- </div>
-</section>
-
-<input class="search" id="search" placeholder="🔍 Search your favourite game..." oninput="filterGames()">
-
-<h2>🎮 EXPLORE GAMES</h2>
-<div class="games" id="games"></div>
-
-<section id="arena">
- <button onclick="closeGame()">← Back to games</button>
- <h2 id="gameTitle">Game</h2>
- <div id="gameContent"></div>
- <div id="result"></div>
-</section>
+<header><div class="wrap nav"><div class="logo"><span class="mark">A</span> AMIT WORLD</div><div class="navright"><span class="pill">20 EXPERIENCES</span><span class="pill">BUILT TO EXPLORE ✦</span></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">A LITTLE UNIVERSE OF CURIOSITY</div><h1>PLAY BEYOND<br>THE ORDINARY.</h1><p>Twenty tiny worlds. Unexpected experiments, clever puzzles and playful challenges. Pick a portal and see where curiosity takes you.</p><div class="hero-actions"><button class="primary" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">EXPLORE GAMES ↓</button><button class="secondary" onclick="openGame(0)">✦ SURPRISE ME</button></div><div class="stats"><div><b>20</b>MINI WORLDS</div><div><b>∞</b>WAYS TO PLAY</div><div><b>0</b>DOWNLOADS</div></div></section>
+<section id="games"><div class="sectionhead"><div><h2>Choose your portal</h2><p>Small games. Big “one more try” energy.</p></div><input id="search" class="search" placeholder="Search experiences…" oninput="renderCards()"></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
 </main>
-<footer>AMIT WORLD © 2026 | Made for Fun ❤️</footer>
-
+<footer class="wrap"><span>© 2026 AMIT WORLD · MADE FOR CURIOUS MINDS</span><span>Works on phones, tablets and desktops.</span></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeGame()"><div class="modal"><div class="modalhead"><div><h2 id="gameTitle"></h2><p id="gameDesc"></p></div><button class="close" onclick="closeGame()">×</button></div><div class="gamebody" id="gameBody"></div></div></div>
 <script>
-const list=[
-["⚡","Click Rush","Test your clicking speed"],
-["🎯","Reaction Test","Test your reaction time"],
-["🔢","Number Guess","Guess the secret number"],
-["✊","Rock Paper Scissors","Beat the computer"],
-["🪙","Coin Flip","Heads or tails"],
-["🎲","Dice Roller","Roll your lucky dice"],
-["🧠","Memory Test","Remember the sequence"],
-["⭕","Tic Tac Toe","Play against a friend"],
-["⌨️","Speed Typing Test","Test your typing speed"],
-["➗","Math Sprint","Solve quick calculations"],
-["🎨","Color Match","Choose the correct color"],
-["📈","Higher or Lower","Guess the next number"],
-["🔤","Word Scramble","Unscramble the word"],
-["⏱️","Countdown","Test your time estimation"],
-["🎡","Random Picker","Pick a random number"],
-["🔄","Palindrome Test","Check a word"],
-["❓","Quick Quiz","Test your knowledge"],
-["🔷","Pattern Guess","Find the missing number"],
-["👆","Tap Counter","Count your taps"],
-["🍀","Lucky Choice","Choose your lucky door"]
+const games=[
+['Infinite Elements','🧪','Mix simple elements and discover surprising combinations.','Create','Craft'],
+['Millionaire Clicker','💸','Tap to grow your fortune and unlock silly purchases.','Idle','Money'],
+['The Number Oracle','🔮','Can you find the secret number in as few guesses as possible?','Puzzle','Brain'],
+['Reaction Lab','⚡','Wait for the signal. Tap as fast as your reflexes allow.','Skill','Arcade'],
+['Memory Matrix','🧠','Remember the glowing pattern and repeat it.','Puzzle','Brain'],
+['Color Switch','🎨','Name the ink color, not the word. Your brain may disagree.','Skill','Brain'],
+['Higher or Lower','📈','Guess whether the next number will rise or fall.','Chance','Arcade'],
+['Tiny Calculator','➗','Race the clock through quick mental maths.','Puzzle','Brain'],
+['Word Scramble','🔤','Unscramble the letters before your brain gives up.','Puzzle','Words'],
+['Lucky Wheel','🎡','Spin the wheel and see what the universe picked.','Chance','Random'],
+['Coin Flip Arena','🪙','Call heads or tails and test your luck.','Chance','Random'],
+['Tap Speed Test','👆','How many taps can you land in ten seconds?','Skill','Arcade'],
+['Grid Finder','🔎','Find the one different symbol in a busy grid.','Skill','Brain'],
+['Daily Decision','🤔','Face a weird dilemma and choose your path.','Choice','Random'],
+['Pattern Breaker','🔷','Spot what comes next in the sequence.','Puzzle','Brain'],
+['Mini Blackjack','🃏','Get as close to 21 as you can without going over.','Cards','Chance'],
+['Typing Sprint','⌨️','Type the phrase accurately and beat the clock.','Skill','Words'],
+['Space Dodger','🚀','Dodge incoming space rocks with your arrow keys.','Arcade','Arcade'],
+['Treasure Hunt','🗺️','Search the hidden map and find the treasure.','Adventure','Random'],
+['Yes / No Machine','🌌','Ask a harmless question and let the cosmic machine decide.','Random','Random']
 ];
-
-const games=document.getElementById("games");
-list.forEach((g,i)=>{
- games.innerHTML+=`<div class="game" data-name="${g[1].toLowerCase()}" onclick="play(${i})"><div class="emoji">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p></div>`;
-});
-
-function filterGames(){
- let q=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".game").forEach(g=>{
- g.style.display=g.dataset.name.includes(q)?"block":"none";
- });
+let activeCat='All', current=-1, timer=null;
+const cats=['All','Puzzle','Skill','Chance','Arcade','Words','Random'];
+function renderCards(){
+ const q=document.querySelector('#search').value.toLowerCase();
+ document.querySelector('#filters').innerHTML=cats.map(c=>`<button class="filter ${activeCat===c?'active':''}" onclick="activeCat='${c}';renderCards()">${c}</button>`).join('');
+ document.querySelector('#grid').innerHTML=games.map((g,i)=>({g,i})).filter(({g})=>(activeCat==='All'||g[4]===activeCat)&&g[0].toLowerCase().includes(q)).map(({g,i})=>`<button class="card" style="--glow:${['#67e8f9','#a78bfa','#fb7185','#bef264'][i%4]}" onclick="openGame(${i})"><span class="icon">${g[1]}</span><h3>${String(i+1).padStart(2,'0')} · ${g[0]}</h3><p>${g[2]}</p><span class="tag">${g[3]} ↗</span></button>`).join('');
 }
-let timer=null,score=0;
-function show(title,html){
- document.getElementById("arena").style.display="block";
- document.getElementById("gameTitle").textContent=title;
- document.getElementById("gameContent").innerHTML=html;
- document.getElementById("result").innerHTML="";
- document.getElementById("arena").scrollIntoView({behavior:"smooth"});
+function openGame(i){current=i;clearInterval(timer);document.querySelector('#gameTitle').textContent=games[i][0];document.querySelector('#gameDesc').textContent=games[i][2];document.querySelector('#overlay').classList.add('show');startGame(i)}
+function closeGame(){document.querySelector('#overlay').classList.remove('show');clearInterval(timer)}
+function body(s){document.querySelector('#gameBody').innerHTML=s}
+function result(s){const e=document.querySelector('#result');if(e)e.textContent=s}
+function btn(s,fn=''){return `<button class="gamebtn" ${fn?`onclick="${fn}"`:''}>${s}</button>`}
+function startGame(i){
+ const starts=[
+ ()=>craftGame(),()=>moneyGame(),()=>oracleGame(),()=>reactionGame(),()=>memoryGame(),()=>colorGame(),()=>higherGame(),()=>mathGame(),()=>wordGame(),()=>wheelGame(),()=>coinGame(),()=>tapGame(),()=>finderGame(),()=>decisionGame(),()=>patternGame(),()=>blackjackGame(),()=>typingGame(),()=>spaceGame(),()=>treasureGame(),()=>yesnoGame()
+ ];starts[i]();
 }
-function msg(t){document.getElementById("result").innerHTML=t}
-function closeGame(){
- clearInterval(timer);
- document.getElementById("arena").style.display="none";
+const set=(s)=>body(s);
+function craftGame(){
+ let inventory=['💧 Water','🔥 Fire','🌱 Plant','🌬️ Air'];let recipes={'Water+Fire':'☁️ Steam','Plant+Water':'🌳 Tree','Air+Fire':'⚡ Energy','Plant+Fire':'🍞 Toast','Water+Air':'🌧️ Rain','Tree+Fire':'炭 Charcoal'};
+ set(`<div class="center muted">Choose two elements to combine</div><div class="row" id="inv"></div><div class="row" style="margin-top:16px"><button class="softbtn" onclick="craftReset()">↺ Reset</button></div><div class="result" id="result">Discoveries: 0</div><div class="smallnote">Try different pairs. This tiny recipe book has six discoveries.</div>`);
+ window.craftReset=()=>{inventory=['💧 Water','🔥 Fire','🌱 Plant','🌬️ Air'];craftDraw()};
+ window.craftDraw=()=>{document.querySelector('#inv').innerHTML=inventory.map((x,j)=>`<button class="softbtn" onclick="craftPick(${j})">${x}</button>`).join('');};
+ let picks=[];window.craftPick=(j)=>{picks.push(j);if(picks.length===2){let a=inventory[picks[0]].split(' ').slice(1).join(' '),b=inventory[picks[1]].split(' ').slice(1).join(' '),key=[a,b].sort().join('+');let found=recipes[key];if(found&&!inventory.includes(found)){inventory.push(found);result('New discovery: '+found)}else result(found?'Already discovered!':'Nothing happened — try another pair.');picks=[];craftDraw()}};craftDraw();
 }
-function play(i){
- clearInterval(timer);
- const title=list[i][1];
- switch(i){
- case 0:
- show(title,`<p>Click as fast as possible in 10 seconds!</p><h1 id="count">0</h1><button onclick="rush()">START CLICKING</button>`);
- break;
- case 1:
- reaction();
- break;
- case 2:
- let secret=Math.floor(Math.random()*100)+1;
- show(title,`<p>Guess a number between 1 and 100.</p><input id="guess" type="number"><button onclick="guess(${secret})">GUESS</button>`);
- break;
- case 3:
- show(title,`<p>Choose your move</p>${["Rock","Paper","Scissors"].map(x=>`<button onclick="rps('${x}')">${x}</button>`).join("")}`);
- break;
- case 4:
- show(title,`<button onclick="msg(Math.random()<.5?'🪙 HEADS!':'🪙 TAILS!')">FLIP COIN</button>`);
- break;
- case 5:
- show(title,`<div class="big">🎲</div><button onclick="msg('You rolled: '+(Math.floor(Math.random()*6)+1))">ROLL DICE</button>`);
- break;
- case 6:
- let seq=Array.from({length:5},()=>Math.floor(Math.random()*9)+1).join("");
- show(title,`<p>Remember these numbers:</p><h1 id="sequence">${seq}</h1><button onclick="document.getElementById('sequence').textContent='?';document.getElementById('memoryInput').style.display='block'">HIDE NUMBERS</button><br><input id="memoryInput" style="display:none" placeholder="Enter sequence"><button onclick="msg(document.getElementById('memoryInput').value==='${seq}'?'🎉 Correct!':'Try again!')">CHECK</button>`);
- break;
- case 7:
- show(title,`<h2 id="board"></h2><div id="cells" style="display:grid;grid-template-columns:repeat(3,65px)"></div><p>Player X vs Player O</p>`);
- tic();
- break;
- case 8:
- typing();
- break;
- case 9:
- math();
- break;
- case 10:
- let colors=["RED","BLUE","GREEN","YELLOW"];
- let target=colors[Math.floor(Math.random()*4)];
- let shown=colors[Math.floor(Math.random()*4)];
- show(title,`<h2>Tap the color: ${target}</h2><h1 style="color:${shown.toLowerCase()}">${shown}</h1>${colors.map(c=>`<button onclick="msg('${c}'==='${target}'?'🎉 Correct!':'❌ Wrong!')">${c}</button>`).join("")}`);
- break;
- case 11:
- let old=Math.floor(Math.random()*20)+1;
- let next=Math.floor(Math.random()*20)+1;
- show(title,`<h1>${old} → ?</h1><button onclick="msg('${next>=old?'Higher':'Lower'} is correct!')">Higher</button><button onclick="msg('${next<=old?'Lower':'Higher'} is correct!')">Lower</button>`);
- break;
- case 12:
- let words=["planet","galaxy","rocket","future","puzzle"];
- let word=words[Math.floor(Math.random()*words.length)];
- let scrambled=word.split("").sort(()=>Math.random()-.5).join("");
- show(title,`<h1>${scrambled}</h1><input id="word" placeholder="Your answer"><button onclick="msg(document.getElementById('word').value.toLowerCase()==='${word}'?'Correct! 🎉':'Not quite! Try again.')">CHECK</button>`);
- break;
- case 13:
- show(title,`<h1 id="clock">10</h1><button onclick="startCountdown()">START</button>`);
- break;
- case 14:
- show(title,`<p>Choose a range and get a random number.</p><input id="min" type="number" value="1"><input id="max" type="number" value="100"><button onclick="picker()">PICK</button>`);
- break;
- case 15:
- show(title,`<input id="pal" placeholder="Enter a word"><button onclick="palindrome()">CHECK</button>`);
- break;
- case 16:
- let questions=[["What is the capital of India?",["Delhi","Mumbai","Kolkata"],0],["How many days are in a week?",["5","7","10"],1],["Which planet is known as the Red Planet?",["Earth","Mars","Venus"],1]];
- let qi=Math.floor(Math.random()*questions.length);
- show(title,`<h3>${questions[qi][0]}</h3>${questions[qi][1].map((a,j)=>`<button onclick="msg(${j}===${questions[qi][2]}?'Correct! 🎉':'Incorrect!')">${a}</button>`).join("")}`);
- break;
- case 17:
- let a=Math.floor(Math.random()*10)+1;
- show(title,`<h2>2, 4, 6, 8, ?</h2><input id="pattern" type="number"><button onclick="msg(document.getElementById('pattern').value==='10'?'Correct! 🎉':'Try again!')">CHECK</button>`);
- break;
- case 18:
- show(title,`<h1 id="taps">0</h1><button onclick="tap()">TAP ME!</button><button onclick="document.getElementById('taps').textContent=0">RESET</button>`);
- break;
- case 19:
- show(title,`<p>Choose your lucky door!</p>${[1,2,3].map(n=>`<button onclick="msg(Math.random()>.5?'🍀 Lucky! You won!':'😄 Try another time!')">🚪 Door ${n}</button>`).join("")}`);
- break;
- }
-}
-
-function rush(){
- let n=0,seconds=10;
- document.getElementById("count").textContent=0;
- let b=document.querySelector("#gameContent button");
- b.textContent="TAP!";
- b.onclick=()=>{if(seconds>0){n++;document.getElementById("count").textContent=n}};
- timer=setInterval(()=>{
- seconds--;
- if(seconds<=0){clearInterval(timer);msg("Time's up! Your score: "+n+" clicks")}
- },1000);
-}
-function reaction(){
- show("Reaction Test",`<p id="react">Press START and wait for green!</p><button onclick="reactionStart()">START</button>`);
-}
-function reactionStart(){
- let el=document.getElementById("react");
- el.textContent="Wait...";
- let done=false;
- let delay=1500+Math.random()*3000;
- timer=setTimeout(()=>{
- done=true;el.textContent="🟢 TAP NOW!";
- let start=Date.now();
- document.getElementById("gameContent").querySelector("button").onclick=()=>{if(done)msg("Your reaction: "+(Date.now()-start)+" ms")};
- },delay);
- document.getElementById("gameContent").querySelector("button").onclick=()=>{clearTimeout(timer);el.textContent="Too early! Start again."};
-}
-function guess(s){
- let n=Number(document.getElementById("guess").value);
- msg(n===s?"🎉 Correct!":n<s?"Try a higher number!":"Try a lower number!");
-}
-function rps(x){
- let a=["Rock","Paper","Scissors"][Math.floor(Math.random()*3)];
- msg("You: "+x+"<br>Computer: "+a+"<br>"+(x===a?"Draw!":(x==="Rock"&&a==="Scissors"||x==="Paper"&&a==="Rock"||x==="Scissors"&&a==="Paper")?"You win! 🎉":"Computer wins!"));
-}
-let cells=[],turn="X";
-function tic(){
- cells=Array(9).fill("");turn="X";renderTic();
-}
-function renderTic(){
- let el=document.getElementById("cells");
- el.innerHTML="";
- cells.forEach((v,i)=>{
- let b=document.createElement("button");b.textContent=v||" ";
- b.style.height="60px";b.style.fontSize="25px";
- b.onclick=()=>{if(!cells[i]&&!winner()){cells[i]=turn;turn=turn==="X"?"O":"X";renderTic();if(winner())msg(winner()+" wins!");}};
- el.appendChild(b);
- });
- document.getElementById("board").textContent=turn+"'s turn";
-}
-function winner(){
- for(let [a,b,c] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(cells[a]&&cells[a]===cells[b]&&cells[b]===cells[c])return cells[a];
- return null;
-}
-function typing(){
- let sentence="The future belongs to those who believe in their dreams.";
- show("Speed Typing Test",`<p id="sample">${sentence}</p><textarea id="typed" placeholder="Start typing here..." style="width:100%;height:100px;background:#080d19;color:white;padding:12px"></textarea><p id="typingTime">Time: 30 seconds</p><button onclick="startTyping()">START TEST</button>`);
-}
-function startTyping(){
- let t=30,area=document.getElementById("typed");
- area.value="";area.disabled=false;area.focus();
- let out=document.getElementById("typingTime");
- timer=setInterval(()=>{t--;out.textContent="Time: "+t+" seconds";if(t<=0){clearInterval(timer);area.disabled=true;let w=area.value.trim().split(/\s+/).filter(Boolean).length;msg("Time's up! Approx WPM: "+(w*2));}},1000);
-}
-function math(){
- let a=Math.floor(Math.random()*20),b=Math.floor(Math.random()*20);
- show("Math Sprint",`<h1>${a} + ${b} = ?</h1><input id="answer" type="number"><button onclick="msg(Number(document.getElementById('answer').value)===${a+b}?'Correct! 🎉':'Incorrect! Try again.')">CHECK</button>`);
-}
-function startCountdown(){
- let t=10;document.getElementById("clock").textContent=t;
- clearInterval(timer);
- timer=setInterval(()=>{t--;document.getElementById("clock").textContent=t;if(t<=0){clearInterval(timer);msg("Time is up!");}},1000);
-}
-function picker(){
- let a=Number(document.getElementById("min").value),b=Number(document.getElementById("max").value);
- if(a>b){msg("Minimum must be smaller than maximum.");return}
- msg("Your number: "+(Math.floor(Math.random()*(b-a+1))+a));
-}
-function palindrome(){
- let s=document.getElementById("pal").value.toLowerCase().replace(/[^a-z0-9]/g,"");
- msg(s&&s===s.split("").reverse().join("")?"Yes! It's a palindrome 🎉":"Not a palindrome.");
-}
-function tap(){
- document.getElementById("taps").textContent=Number(document.getElementById("taps").textContent)+1;
-}
-</script>
-</body>
-</html>
+function moneyGame(){let cash=0,rate=1;set(`<div class="center"><div class="muted">YOUR VIRTUAL BALANCE</div><div class="big" id="cash">₹0</div><button class="gamebtn" style="font-size:22px;padding:18px 35px" onclick="earn()">＋ EARN ₹1</button><p class="muted">Upgrade your tiny empire.</p><div class="row"><button class="softbtn" onclick="upgrade()">⚙️ Upgrade · ₹25</button><button class="softbtn" onclick="bonus()">🎁 Bonus · ₹100</button></div><div class="result" id="result">Income per tap: ₹1</div></div>`);window.earn=()=>{cash+=rate;moneyUpdate()};window.upgrade=()=>{if(cash>=25){cash-=25;rate++;moneyUpdate();result('Upgrade purchased!')}else result('Need ₹25 first.')};window.bonus=()=>{if(cash>=100){cash-=100;cash+=150;moneyUpdate();result('Smart investment: +₹50!')}else result('Save up to ₹100.')};function moneyUpdate(){document.querySelector('#cash').textContent='₹'+cash.toLocaleString();result('Income per tap: ₹'+rate)}}
+function oracleGame(){let n=Math.ceil(Math.random()*50);set(`<div class="center"><p class="muted">I am thinking of a number between 1 and 50.</p><div class="row"><input class="gameinput" id="guess" type="number" min="1" max="50" placeholder="Your guess"><button class="gamebtn" onclick="guessIt()">GUESS</button></div><div class="result" id="result">You have unlimited attempts. Be clever!</div><button class="softbtn" onclick="openGame(2)">New number ↻</button></div>`);window.guessIt=()=>{let v=+document.querySelector('#guess').value;result(!v?'Enter a number.':v===n?'🎉 Correct! The oracle bows to you.':v<n?'Too low. Go higher ↑':'Too high. Go lower ↓')}}
+function reactionGame(){set(`<div class="center"><p class="muted">Press start. Wait for the panel to turn green, then tap it.</p><button id="react" class="gamebtn" style="padding:25px 35px;background:#28364e;color:white" onclick="reactClick()">START TEST</button><div class="result" id="result">False starts don't count.</div></div>`);let ready=false,start=0;window.reactClick=()=>{let b=document.querySelector('#react');if(!ready){b.textContent='WAIT…';b.style.background='#fb7185';b.onclick=()=>result('Too soon! Restart the test.');let delay=1200+Math.random()*2800;timer=setTimeout(()=>{ready=true;start=performance.now();b.textContent='TAP NOW!';b.style.background='#84cc16';b.onclick=()=>{result('Your reaction: '+Math.round(performance.now()-start)+' ms');b.onclick=()=>openGame(3)}},delay)}else{result('Reaction: '+Math.round(performance.now()-start)+' ms');b.textContent='TRY AGAIN';b.style.background='';b.onclick=()=>openGame(3)}}}
+function memoryGame(){let seq=[],step=0;set(`<div class="center muted">Watch the sequence, then repeat it.</div><div class="tiles" id="memtiles">${Array.from({length:9},(_,i)=>`<button class="tile" onclick="memTap(${i})"></button>`).join('')}</div><div class="result" id="result">Press start to begin.</div><div class="center">${btn('START', 'memStart()')}</div>`);window.memStart=()=>{seq=Array.from({length:4},()=>Math.floor(Math.random()*9));step=0;result('Remember: '+seq.map(x=>x+1).join(' · '));setTimeout(()=>result('Now tap the sequence.'),1800)};window.memTap=(n)=>{if(!seq.length)return;if(n===seq[step]){step++;if(step===seq.length)result('Perfect memory! ✨');else result('Correct — '+step+'/'+seq.length)}else{result('Not quite. Press start to try again.');seq=[]}}}
+function colorGame(){let colors=['RED','BLUE','GREEN','PURPLE','ORANGE'];let ink=['#fb7185','#60a5fa','#4ade80','#c084fc','#fb923c'];let word=0,col=0,score=0;function next(){word=Math.random()*5|0;col=Math.random()*5|0;document.querySelector('#word').textContent=colors[word];document.querySelector('#word').style.color=ink[col];document.querySelector('#score').textContent='Score: '+score}set(`<div class="center"><p class="muted">Tap the INK COLOR, not the word.</p><div class="big" id="word">BLUE</div><div class="row">${colors.map((c,i)=>`<button class="softbtn" onclick="colorAnswer(${i})">${c}</button>`).join('')}</div><div class="result" id="score">Score: 0</div><div class="result" id="result"></div></div>`);window.colorAnswer=(i)=>{if(i===col){score++;result('Correct!')}else result('Oops — follow the ink.');next()};next()}
+function higherGame(){let n=Math.ceil(Math.random()*10),score=0;set(`<div class="center"><p class="muted">Current number</p><div class="big" id="num">${n}</div><p class="muted">Will the next number be higher or lower?</p><div class="row"><button class="gamebtn" onclick="hl('higher')">HIGHER ↑</button><button class="gamebtn" onclick="hl('lower')">LOWER ↓</button></div><div class="result" id="result">Streak: 0</div></div>`);window.hl=(v)=>{let x=Math.ceil(Math.random()*10),ok=v==='higher'?x>n:x<n;score=ok?score+1:0;n=x;document.querySelector('#num').textContent=n;result((ok?'Nice!':'Streak ended.')+' Streak: '+score)}}
+function mathGame(){let a,b,ans,score=0;function q(){a=2+Math.random()*18|0;b=2+Math.random()*12|0;ans=a+b;document.querySelector('#question').textContent=`${a} + ${b} = ?`;document.querySelector('#answer').value=''}set(`<div class="center"><div class="muted">Solve as many as you can</div><div class="big" id="question"></div><input id="answer" class="gameinput" type="number" placeholder="Answer"><button class="gamebtn" onclick="mathCheck()">CHECK</button><div class="result" id="result">Score: 0</div></div>`);q();window.mathCheck=()=>{let ok=+document.querySelector('#answer').value===ans;score+=ok?1:0;result((ok?'Correct!':'Answer: '+ans)+' · Score: '+score);q()}}
+function wordGame(){let words=['PLANET','GALAXY','PUZZLE','ORBIT','NEBULA','ROCKET','MYSTERY'];let w=words[Math.random()*words.length|0],scr=w.split('').sort(()=>Math.random()-.5).join('');set(`<div class="center"><p class="muted">Unscramble this word</p><div class="big" id="scramble">${scr}</div><input class="gameinput" id="wordans" placeholder="Type your answer"><button class="gamebtn" onclick="wordCheck()">SUBMIT</button><div class="result" id="result"></div><button class="softbtn" onclick="openGame(8)">New word ↻</button></div>`);window.wordCheck=()=>result(document.querySelector('#wordans').value.toUpperCase()===w?'Correct! You cracked it.':'Not quite — try again!')}
+function wheelGame(){let prizes=['A lucky day ✨','Try again 🔁','Big brain energy 🧠','Cosmic points 🌌','Excellent vibes ⚡','Mystery unlocked 🔓'];set(`<div class="center"><div class="big" style="font-size:65px">🎡</div><p class="muted">One spin. One random cosmic message.</p>${btn('SPIN THE WHEEL','spinWheel()')}<div class="result" id="result"></div></div>`);window.spinWheel=()=>{result('The wheel says: '+prizes[Math.random()*prizes.length|0])}}
+function coinGame(){let score=0;set(`<div class="center"><div class="big">🪙</div><p class="muted">Call it before the coin flips.</p><div class="row"><button class="gamebtn" onclick="flip('Heads')">HEADS</button><button class="gamebtn" onclick="flip('Tails')">TAILS</button></div><div class="result" id="result">Wins: 0</div></div>`);window.flip=(v)=>{let r=Math.random()<.5?'Heads':'Tails';if(v===r)score++;result('It landed '+r+'. Wins: '+score)}}
+function tapGame(){let count=0,left=10,live=false;set(`<div class="center"><div class="big" id="tapcount">0</div><p class="muted" id="tapclock">10 seconds</p><button class="gamebtn" style="padding:22px 40px" id="tapbtn" onclick="tapNow()">START</button><div class="result" id="result"></div></div>`);window.tapNow=()=>{if(!live){live=true;count=0;left=10;document.querySelector('#tapbtn').textContent='TAP!';timer=setInterval(()=>{left--;document.querySelector('#tapclock').textContent=left+' seconds';if(left<=0){clearInterval(timer);live=false;document.querySelector('#tapbtn').textContent='TRY AGAIN';result('Final score: '+count+' taps!')}},1000)}else{count++;document.querySelector('#tapcount').textContent=count}}}
+function finderGame(){let target=Math.random()*16|0;set(`<div class="center muted">Find the one different symbol.</div><div class="tiles">${Array.from({length:16},(_,i)=>`<button class="tile" onclick="findTap(${i})">${i===target?'◆':'◇'}</button>`).join('')}</div><div class="result" id="result">Look closely!</div>`);window.findTap=(i)=>result(i===target?'Found it! Sharp eyes.':'Not that one — scan the grid again.')}
+function decisionGame(){let qs=[['Would you rather explore the ocean or outer space?','🌊 Ocean','🚀 Space'],['Would you rather pause time or rewind one minute?','⏸️ Pause','⏪ Rewind'],['Would you rather talk to animals or speak every language?','🐾 Animals','🌍 Languages'],['Would you rather live in a treehouse or a floating city?','🌳 Treehouse','☁️ Floating city']];let q=qs[Math.random()*qs.length|0];set(`<div class="center"><div class="big" style="font-size:22px">${q[0]}</div><div class="row"><button class="softbtn" onclick="result('Choice locked in: ${q[1]}')">${q[1]}</button><button class="softbtn" onclick="result('Choice locked in: ${q[2]}')">${q[2]}</button></div><div class="result" id="result">No wrong answers here.</div><button class="softbtn" onclick="openGame(13)">Another dilemma ↻</button></div>`)}
+function patternGame(){let patterns=[['2,4,6,8,','10'],['1,1,2,3,5,','8'],['3,6,9,12,','15'],['1,4,9,16,','25'],['A,C,E,G,','I']];let p=patterns[Math.random()*patterns.length|0];set(`<div class="center"><p class="muted">What comes next?</p><div class="big">${p[0]} ?</div><input id="pat" class="gameinput" placeholder="Next item"><button class="gamebtn" onclick="result(document.querySelector('#pat').value.trim().toUpperCase()==='${p[1]}'?'Exactly right!':'Keep thinking — look for the pattern.')">CHECK</button><div class="result" id="result"></div><button class="softbtn" onclick="openGame(14)">New pattern ↻</button></div>`)}
+function blackjackGame(){let total=0;function draw(){return 1+Math.random()*10|0}set(`<div class="center"><p class="muted">Reach 21. Don't go over.</p><div class="big" id="total">0</div><div class="row"><button class="gamebtn" onclick="hit()">HIT</button><button class="softbtn" onclick="stand()">STAND</button><button class="softbtn" onclick="openGame(15)">NEW ROUND</button></div><div class="result" id="result">Draw a card to begin.</div></div>`);window.hit=()=>{total+=draw();document.querySelector('#total').textContent=total;result(total===21?'21! Perfect round.':total>21?'Bust! Start a new round.':'Card drawn. Hit or stand?')};window.stand=()=>result(total===0?'Draw first!':total<=21?'You stand on '+total+'. Nice playing!':'Already busted — new round!')}
+function typingGame(){let phrase='curiosity creates new worlds';set(`<div class="center"><p class="muted">Type this phrase exactly:</p><div class="big" style="font-size:21px">${phrase}</div><input id="typed" class="gameinput" placeholder="Start typing…" oninput="typeCheck()"><div class="result" id="result"></div></div>`);window.typeCheck=()=>{let v=document.querySelector('#typed').value;result(v===phrase?'Perfect typing! ⌨️':phrase.startsWith(v)?'Keep going…':'Check your spelling and try again.')}}
+function spaceGame(){set(`<div class="center"><p class="muted">Use ← → keys or buttons to dodge the falling asteroids.</p><div style="position:relative;max-width:360px;height:230px;margin:auto;background:radial-gradient(#172e50,#070d1a);border:1px solid #ffffff22;border-radius:14px;overflow:hidden" id="space"><div id="ship" style="position:absolute;bottom:12px;left:48%;font-size:26px">🚀</div><div id="rock" style="position:absolute;top:0;left:45%;font-size:23px">☄️</div></div><div class="row"><button class="softbtn" onclick="moveShip(-1)">←</button><button class="softbtn" onclick="moveShip(1)">→</button><button class="gamebtn" onclick="spaceStart()">START / RESET</button></div><div class="result" id="result">Survive for as long as possible.</div></div>`);let x=48,y=-25,score=0,go=false;window.moveShip=d=>{x=Math.max(3,Math.min(90,x+d*8));document.querySelector('#ship').style.left=x+'%'};window.spaceStart=()=>{clearInterval(timer);x=48;y=-25;score=0;go=true;timer=setInterval(()=>{y+=5;if(y>100){y=-15;x=Math.random()*90;score++}document.querySelector('#rock').style.top=y+'%';document.querySelector('#rock').style.left=x+'%';document.querySelector('#ship').style.left=(x>90?90:x)+'%';if(y>78&&Math.abs(x-parseFloat(document.querySelector('#ship').style.left))<9){clearInterval(timer);go=false;result('Asteroid caught you. Score: '+score+' — try again!')}else result('Dodged: '+score)},180)};window.onkeydown=e=>{if(e.key==='ArrowLeft')moveShip(-1);if(e.key==='ArrowRight')moveShip(1)}}
+function treasureGame(){let treasure=Math.random()*16|0,tries=5;set(`<div class="center muted">Five searches. One hidden treasure.</div><div class="tiles">${Array.from({length:16},(_,i)=>`<button class="tile" id="tre${i}" onclick="dig(${i})">?</button>`).join('')}</div><div class="result" id="result">Search a tile.</div>`);window.dig=i=>{let b=document.querySelector('#tre'+i);if(b.disabled)return;b.disabled=true;tries--;if(i===treasure){b.textContent='💎';result('Treasure found! You win!');}else{b.textContent='·';result('Empty spot. Searches left: '+tries);if(!tries)result('The treasure was hiding. Start a new hunt.')}}}
+function yesnoGame(){set(`<div class="center"><div class="big">🌌</div><p class="muted">Ask a light-hearted yes/no question.</p><input id="question" class="gameinput" placeholder="Will today be a good day?"><br>${btn('ASK THE COSMOS','cosmos()')}<div class="result" id="result"></div><div class="smallnote">Just for fun — not a real prediction.</div></div>`);window.cosmos=()=>{let q=document.querySelector('#question').value;result(q.trim()?['YES ✨','NOPE 🌙','THE SIGNS SAY MAYBE 🔮','ASK AGAIN LATER ☄️'][Math.random()*4|0]:'Type a question first.')}}
+renderCards();
+</script></body></html>
