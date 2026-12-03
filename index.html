@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMIT WORLD | Play Beyond Limits</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080a12;color:#f5f5ff;font-family:Arial,sans-serif}
+header{padding:24px 6%;background:#101321;border-bottom:1px solid #252a3b;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#8b78ff}
+header p{color:#9299ad;margin:8px 0 0}
+main{max-width:1100px;margin:auto;padding:25px 18px}
+.hero{padding:35px 22px;border:1px solid #34304e;border-radius:20px;background:linear-gradient(130deg,#17162b,#111a2b)}
+.hero h1{font-size:clamp(30px,7vw,52px);margin:0 0 12px}
+.hero h1 span{color:#a18bff}
+.hero p{color:#aab0c2;line-height:1.6}
+.stats{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.stat{background:#202238;padding:12px 18px;border-radius:12px}
+.stat b{color:#a995ff}
+.search{width:100%;padding:15px;margin:25px 0;background:#131725;border:1px solid #33394d;border-radius:12px;color:white;font-size:16px}
+h2{margin-top:28px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.game{background:#121624;border:1px solid #292f43;border-radius:15px;padding:17px;cursor:pointer;transition:.2s}
+.game:hover{border-color:#8b78ff;transform:translateY(-3px)}
+.game .emoji{font-size:29px}
+.game h3{font-size:15px;margin:12px 0 5px}
+.game p{font-size:12px;color:#929bb0;margin:0}
+#arena{display:none;background:#151a2b;border:1px solid #6554a0;border-radius:18px;padding:22px;margin-top:25px;min-height:240px}
+#arena h2{margin-top:0}
+button{background:#8068ff;border:0;color:white;padding:12px 18px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
+button:hover{background:#9a87ff}
+input{padding:13px;background:#080d19;color:white;border:1px solid #505873;border-radius:9px;max-width:100%;margin:7px}
+#result{color:#b6a5ff;font-size:18px;margin-top:15px;line-height:1.6}
+.big{font-size:42px;margin:15px}
+footer{text-align:center;padding:35px;color:#747c92}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AMIT <span>WORLD.</span></div>
+ <p>Play Beyond Limits 🚀</p>
+</header>
+<main>
+<section class="hero">
+ <h1>WELCOME TO <span>AMIT WORLD</span></h1>
+ <p>20 mini-games. Endless fun. Challenge your brain, test your skills and beat your best scores.</p>
+ <div class="stats">
+  <div class="stat">🎮 Games <b>20</b></div>
+  <div class="stat">⚡ Mode <b>Play</b></div>
+  <div class="stat">🌍 Platform <b>Online</b></div>
+ </div>
+</section>
+
+<input class="search" id="search" placeholder="🔍 Search your favourite game..." oninput="filterGames()">
+
+<h2>🎮 EXPLORE GAMES</h2>
+<div class="games" id="games"></div>
+
+<section id="arena">
+ <button onclick="closeGame()">← Back to games</button>
+ <h2 id="gameTitle">Game</h2>
+ <div id="gameContent"></div>
+ <div id="result"></div>
+</section>
+</main>
+<footer>AMIT WORLD © 2026 | Made for Fun ❤️</footer>
+
+<script>
+const list=[
+["⚡","Click Rush","Test your clicking speed"],
+["🎯","Reaction Test","Test your reaction time"],
+["🔢","Number Guess","Guess the secret number"],
+["✊","Rock Paper Scissors","Beat the computer"],
+["🪙","Coin Flip","Heads or tails"],
+["🎲","Dice Roller","Roll your lucky dice"],
+["🧠","Memory Test","Remember the sequence"],
+["⭕","Tic Tac Toe","Play against a friend"],
+["⌨️","Speed Typing Test","Test your typing speed"],
+["➗","Math Sprint","Solve quick calculations"],
+["🎨","Color Match","Choose the correct color"],
+["📈","Higher or Lower","Guess the next number"],
+["🔤","Word Scramble","Unscramble the word"],
+["⏱️","Countdown","Test your time estimation"],
+["🎡","Random Picker","Pick a random number"],
+["🔄","Palindrome Test","Check a word"],
+["❓","Quick Quiz","Test your knowledge"],
+["🔷","Pattern Guess","Find the missing number"],
+["👆","Tap Counter","Count your taps"],
+["🍀","Lucky Choice","Choose your lucky door"]
+];
+
+const games=document.getElementById("games");
+list.forEach((g,i)=>{
+ games.innerHTML+=`<div class="game" data-name="${g[1].toLowerCase()}" onclick="play(${i})"><div class="emoji">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p></div>`;
+});
+
+function filterGames(){
+ let q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".game").forEach(g=>{
+ g.style.display=g.dataset.name.includes(q)?"block":"none";
+ });
+}
+let timer=null,score=0;
+function show(title,html){
+ document.getElementById("arena").style.display="block";
+ document.getElementById("gameTitle").textContent=title;
+ document.getElementById("gameContent").innerHTML=html;
+ document.getElementById("result").innerHTML="";
+ document.getElementById("arena").scrollIntoView({behavior:"smooth"});
+}
+function msg(t){document.getElementById("result").innerHTML=t}
+function closeGame(){
+ clearInterval(timer);
+ document.getElementById("arena").style.display="none";
+}
+function play(i){
+ clearInterval(timer);
+ const title=list[i][1];
+ switch(i){
+ case 0:
+ show(title,`<p>Click as fast as possible in 10 seconds!</p><h1 id="count">0</h1><button onclick="rush()">START CLICKING</button>`);
+ break;
+ case 1:
+ reaction();
+ break;
+ case 2:
+ let secret=Math.floor(Math.random()*100)+1;
+ show(title,`<p>Guess a number between 1 and 100.</p><input id="guess" type="number"><button onclick="guess(${secret})">GUESS</button>`);
+ break;
+ case 3:
+ show(title,`<p>Choose your move</p>${["Rock","Paper","Scissors"].map(x=>`<button onclick="rps('${x}')">${x}</button>`).join("")}`);
+ break;
+ case 4:
+ show(title,`<button onclick="msg(Math.random()<.5?'🪙 HEADS!':'🪙 TAILS!')">FLIP COIN</button>`);
+ break;
+ case 5:
+ show(title,`<div class="big">🎲</div><button onclick="msg('You rolled: '+(Math.floor(Math.random()*6)+1))">ROLL DICE</button>`);
+ break;
+ case 6:
+ let seq=Array.from({length:5},()=>Math.floor(Math.random()*9)+1).join("");
+ show(title,`<p>Remember these numbers:</p><h1 id="sequence">${seq}</h1><button onclick="document.getElementById('sequence').textContent='?';document.getElementById('memoryInput').style.display='block'">HIDE NUMBERS</button><br><input id="memoryInput" style="display:none" placeholder="Enter sequence"><button onclick="msg(document.getElementById('memoryInput').value==='${seq}'?'🎉 Correct!':'Try again!')">CHECK</button>`);
+ break;
+ case 7:
+ show(title,`<h2 id="board"></h2><div id="cells" style="display:grid;grid-template-columns:repeat(3,65px)"></div><p>Player X vs Player O</p>`);
+ tic();
+ break;
+ case 8:
+ typing();
+ break;
+ case 9:
+ math();
+ break;
+ case 10:
+ let colors=["RED","BLUE","GREEN","YELLOW"];
+ let target=colors[Math.floor(Math.random()*4)];
+ let shown=colors[Math.floor(Math.random()*4)];
+ show(title,`<h2>Tap the color: ${target}</h2><h1 style="color:${shown.toLowerCase()}">${shown}</h1>${colors.map(c=>`<button onclick="msg('${c}'==='${target}'?'🎉 Correct!':'❌ Wrong!')">${c}</button>`).join("")}`);
+ break;
+ case 11:
+ let old=Math.floor(Math.random()*20)+1;
+ let next=Math.floor(Math.random()*20)+1;
+ show(title,`<h1>${old} → ?</h1><button onclick="msg('${next>=old?'Higher':'Lower'} is correct!')">Higher</button><button onclick="msg('${next<=old?'Lower':'Higher'} is correct!')">Lower</button>`);
+ break;
+ case 12:
+ let words=["planet","galaxy","rocket","future","puzzle"];
+ let word=words[Math.floor(Math.random()*words.length)];
+ let scrambled=word.split("").sort(()=>Math.random()-.5).join("");
+ show(title,`<h1>${scrambled}</h1><input id="word" placeholder="Your answer"><button onclick="msg(document.getElementById('word').value.toLowerCase()==='${word}'?'Correct! 🎉':'Not quite! Try again.')">CHECK</button>`);
+ break;
+ case 13:
+ show(title,`<h1 id="clock">10</h1><button onclick="startCountdown()">START</button>`);
+ break;
+ case 14:
+ show(title,`<p>Choose a range and get a random number.</p><input id="min" type="number" value="1"><input id="max" type="number" value="100"><button onclick="picker()">PICK</button>`);
+ break;
+ case 15:
+ show(title,`<input id="pal" placeholder="Enter a word"><button onclick="palindrome()">CHECK</button>`);
+ break;
+ case 16:
+ let questions=[["What is the capital of India?",["Delhi","Mumbai","Kolkata"],0],["How many days are in a week?",["5","7","10"],1],["Which planet is known as the Red Planet?",["Earth","Mars","Venus"],1]];
+ let qi=Math.floor(Math.random()*questions.length);
+ show(title,`<h3>${questions[qi][0]}</h3>${questions[qi][1].map((a,j)=>`<button onclick="msg(${j}===${questions[qi][2]}?'Correct! 🎉':'Incorrect!')">${a}</button>`).join("")}`);
+ break;
+ case 17:
+ let a=Math.floor(Math.random()*10)+1;
+ show(title,`<h2>2, 4, 6, 8, ?</h2><input id="pattern" type="number"><button onclick="msg(document.getElementById('pattern').value==='10'?'Correct! 🎉':'Try again!')">CHECK</button>`);
+ break;
+ case 18:
+ show(title,`<h1 id="taps">0</h1><button onclick="tap()">TAP ME!</button><button onclick="document.getElementById('taps').textContent=0">RESET</button>`);
+ break;
+ case 19:
+ show(title,`<p>Choose your lucky door!</p>${[1,2,3].map(n=>`<button onclick="msg(Math.random()>.5?'🍀 Lucky! You won!':'😄 Try another time!')">🚪 Door ${n}</button>`).join("")}`);
+ break;
+ }
+}
+
+function rush(){
+ let n=0,seconds=10;
+ document.getElementById("count").textContent=0;
+ let b=document.querySelector("#gameContent button");
+ b.textContent="TAP!";
+ b.onclick=()=>{if(seconds>0){n++;document.getElementById("count").textContent=n}};
+ timer=setInterval(()=>{
+ seconds--;
+ if(seconds<=0){clearInterval(timer);msg("Time's up! Your score: "+n+" clicks")}
+ },1000);
+}
+function reaction(){
+ show("Reaction Test",`<p id="react">Press START and wait for green!</p><button onclick="reactionStart()">START</button>`);
+}
+function reactionStart(){
+ let el=document.getElementById("react");
+ el.textContent="Wait...";
+ let done=false;
+ let delay=1500+Math.random()*3000;
+ timer=setTimeout(()=>{
+ done=true;el.textContent="🟢 TAP NOW!";
+ let start=Date.now();
+ document.getElementById("gameContent").querySelector("button").onclick=()=>{if(done)msg("Your reaction: "+(Date.now()-start)+" ms")};
+ },delay);
+ document.getElementById("gameContent").querySelector("button").onclick=()=>{clearTimeout(timer);el.textContent="Too early! Start again."};
+}
+function guess(s){
+ let n=Number(document.getElementById("guess").value);
+ msg(n===s?"🎉 Correct!":n<s?"Try a higher number!":"Try a lower number!");
+}
+function rps(x){
+ let a=["Rock","Paper","Scissors"][Math.floor(Math.random()*3)];
+ msg("You: "+x+"<br>Computer: "+a+"<br>"+(x===a?"Draw!":(x==="Rock"&&a==="Scissors"||x==="Paper"&&a==="Rock"||x==="Scissors"&&a==="Paper")?"You win! 🎉":"Computer wins!"));
+}
+let cells=[],turn="X";
+function tic(){
+ cells=Array(9).fill("");turn="X";renderTic();
+}
+function renderTic(){
+ let el=document.getElementById("cells");
+ el.innerHTML="";
+ cells.forEach((v,i)=>{
+ let b=document.createElement("button");b.textContent=v||" ";
+ b.style.height="60px";b.style.fontSize="25px";
+ b.onclick=()=>{if(!cells[i]&&!winner()){cells[i]=turn;turn=turn==="X"?"O":"X";renderTic();if(winner())msg(winner()+" wins!");}};
+ el.appendChild(b);
+ });
+ document.getElementById("board").textContent=turn+"'s turn";
+}
+function winner(){
+ for(let [a,b,c] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(cells[a]&&cells[a]===cells[b]&&cells[b]===cells[c])return cells[a];
+ return null;
+}
+function typing(){
+ let sentence="The future belongs to those who believe in their dreams.";
+ show("Speed Typing Test",`<p id="sample">${sentence}</p><textarea id="typed" placeholder="Start typing here..." style="width:100%;height:100px;background:#080d19;color:white;padding:12px"></textarea><p id="typingTime">Time: 30 seconds</p><button onclick="startTyping()">START TEST</button>`);
+}
+function startTyping(){
+ let t=30,area=document.getElementById("typed");
+ area.value="";area.disabled=false;area.focus();
+ let out=document.getElementById("typingTime");
+ timer=setInterval(()=>{t--;out.textContent="Time: "+t+" seconds";if(t<=0){clearInterval(timer);area.disabled=true;let w=area.value.trim().split(/\s+/).filter(Boolean).length;msg("Time's up! Approx WPM: "+(w*2));}},1000);
+}
+function math(){
+ let a=Math.floor(Math.random()*20),b=Math.floor(Math.random()*20);
+ show("Math Sprint",`<h1>${a} + ${b} = ?</h1><input id="answer" type="number"><button onclick="msg(Number(document.getElementById('answer').value)===${a+b}?'Correct! 🎉':'Incorrect! Try again.')">CHECK</button>`);
+}
+function startCountdown(){
+ let t=10;document.getElementById("clock").textContent=t;
+ clearInterval(timer);
+ timer=setInterval(()=>{t--;document.getElementById("clock").textContent=t;if(t<=0){clearInterval(timer);msg("Time is up!");}},1000);
+}
+function picker(){
+ let a=Number(document.getElementById("min").value),b=Number(document.getElementById("max").value);
+ if(a>b){msg("Minimum must be smaller than maximum.");return}
+ msg("Your number: "+(Math.floor(Math.random()*(b-a+1))+a));
+}
+function palindrome(){
+ let s=document.getElementById("pal").value.toLowerCase().replace(/[^a-z0-9]/g,"");
+ msg(s&&s===s.split("").reverse().join("")?"Yes! It's a palindrome 🎉":"Not a palindrome.");
+}
+function tap(){
+ document.getElementById("taps").textContent=Number(document.getElementById("taps").textContent)+1;
+}
+</script>
+</body>
+</html>
